@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankpbsinbi - Simulasi Core Banking Syariah</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css">
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+  <div id="login-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#134E4A,#0F766E);">
+    <div class="card" style="max-width:410px;width:100%;border-top:4px solid #D4AF37;">
+      <div style="text-align:center;margin-bottom:14px;">
+        <img src="assets/logo.png" onerror="this.src=UI.LOGO_FALLBACK" style="width:64px;height:64px;object-fit:contain;margin-bottom:8px;">
+        <h2>bankpbsinbi</h2>
+        <p class="text-muted">Simulasi Core Banking Praktikum Perbankan Syariah</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group"><label>Username Meja Pegawai</label><input id="inp-user" class="form-control" placeholder="Contoh: cs, csspv, teller, bosm, ao, bm" required></div>
+        <div class="form-group mt-1"><label>Kata Sandi</label><input id="inp-pass" type="password" class="form-control" value="inbi1234" required></div>
+        <button type="submit" class="btn btn-primary mt-2" style="width:100%;">Masuk Sistem Core Banking</button>
+      </form>
+      <p class="text-muted text-center mt-2" style="font-size:11px;">Disclaimer: Aplikasi simulasi edukasi kampus. Bukan sistem resmi BSI dan tidak menggunakan uang sungguhan.</p>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <img src="assets/logo.png" onerror="this.src=UI.LOGO_FALLBACK" class="brand-logo">
+        <div><div class="fw-bold">bankpbsinbi</div><div style="font-size:11px;color:#F5E6A8;">Core Banking Lab</div></div>
+      </div>
+      <div id="sidebar-menu"></div>
+      <button class="btn btn-gold btn-sm mt-2" onclick="Auth.logout()">Keluar Meja</button>
+    </aside>
+    <main class="main-area">
+      <div class="topbar">
+        <div><strong id="user-title">-</strong> <span id="user-role-badge" class="badge badge-LIVE"></span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span class="text-muted">Cabang: 001-INBI</span><button class="btn btn-outline btn-sm" onclick="Auth.logout()">Keluar</button></div>
+      </div>
+      <div id="main-view"></div>
+    </main>
+    <nav id="bottom-menu" class="bottom-nav"></nav>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/modules/customers.js"></script>
+  <script src="js/modules/accounts.js"></script>
+  <script src="js/modules/transactions.js"></script>
+  <script src="js/modules/loans.js"></script>
+  <script src="js/modules/approvals.js"></script>
+  <script src="js/modules/reports.js"></script>
+  <script src="js/modules/print.js"></script>
+  <script src="js/modules/admin.js"></script>
+  <script>
+    function startRealtime() {
+      ['customers', 'accounts', 'transactions', 'loans', 'complaints', 'journal_entries'].forEach(tbl => {
+        window.sbHelpers.subscribeTable(tbl, () => {
+          if (window.Router && window.Router.currentPage) window.Router.go(window.Router.currentPage);
+        });
+      });
+    }
+    function enterApp(profile) {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('user-title').textContent = profile.full_name;
+      document.getElementById('user-role-badge').textContent = profile.role.toUpperCase();
+      window.Router.init(profile);
+      startRealtime();
+    }
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const p = await window.Auth.login(document.getElementById('inp-user').value, document.getElementById('inp-pass').value);
+        enterApp(p);
+        UI.toast('Selamat bertugas di meja ' + p.full_name);
+      } catch (err) { UI.toast(err.message, true); }
+    });
+    window.addEventListener('DOMContentLoaded', async () => {
+      try { const p = await window.Auth.loadProfile(); if (p) enterApp(p); } catch (_) {}
+    });
+  </script>
+</body>
+</html>
