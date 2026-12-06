@@ -51,19 +51,36 @@
     <nav id="bottom-menu" class="bottom-nav"></nav>
   </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/supabase.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/router.js"></script>
-  <script src="js/modules/customers.js"></script>
-  <script src="js/modules/accounts.js"></script>
-  <script src="js/modules/transactions.js"></script>
-  <script src="js/modules/loans.js"></script>
-  <script src="js/modules/approvals.js"></script>
-  <script src="js/modules/reports.js"></script>
-  <script src="js/modules/print.js"></script>
-  <script src="js/modules/admin.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script>
+    window.sb = window.supabase.createClient(
+      'https://supabase.co',
+      'sb_publishable_pPEPhI2LlTO5LJut2ZxBeg_Jq60NvFE'
+    );
+    window.sbHelpers = {
+      async callRpc(fnName, params = {}) {
+        const { data, error } = await window.sb.rpc(fnName, params);
+        if (error) throw error;
+        return data;
+      },
+      subscribeTable(table, callback) {
+        return window.sb.channel('realtime-' + table)
+          .on('postgres_changes', { event: '*', schema: 'public', table: table }, (p) => callback(p))
+          .subscribe();
+      }
+    };
+  </script>
+  <script src="js/ui.js?v=2"></script>
+  <script src="js/auth.js?v=2"></script>
+  <script src="js/router.js?v=2"></script>
+  <script src="js/modules/customers.js?v=2"></script>
+  <script src="js/modules/accounts.js?v=2"></script>
+  <script src="js/modules/transactions.js?v=2"></script>
+  <script src="js/modules/loans.js?v=2"></script>
+  <script src="js/modules/approvals.js?v=2"></script>
+  <script src="js/modules/reports.js?v=2"></script>
+  <script src="js/modules/print.js?v=2"></script>
+  <script src="js/modules/admin.js?v=2"></script>
   <script>
     function startRealtime() {
       ['customers', 'accounts', 'transactions', 'loans', 'complaints', 'journal_entries'].forEach(tbl => {
