@@ -9,28 +9,33 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/print.css">
   <script src="https://jsdelivr.net"></script>
+  <style>
+    .login-card{background:#fff;border-radius:14px;padding:24px 20px;max-width:400px;width:100%;border-top:5px solid #D4AF37;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+    .login-inp{width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;margin-top:4px;box-sizing:border-box}
+    .login-btn{width:100%;padding:11px;background:#0F766E;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14px;margin-top:16px;cursor:pointer}
+  </style>
 </head>
-<body>
+<body style="margin:0;font-family:sans-serif;background:#F8FAFC;">
   <div id="login-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#134E4A,#0F766E);">
-    <div class="card" style="max-width:410px;width:100%;border-top:4px solid #D4AF37;">
-      <div style="text-align:center;margin-bottom:14px;">
-        <img src="assets/logo.png" onerror="this.src=UI.LOGO_FALLBACK" style="width:64px;height:64px;object-fit:contain;margin-bottom:8px;">
-        <h2>bankpbsinbi</h2>
-        <p class="text-muted">Simulasi Core Banking Praktikum Perbankan Syariah</p>
+    <div class="login-card">
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="width:64px;height:64px;margin:0 auto 10px;border-radius:14px;background:#0F766E;border:3px solid #D4AF37;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">INBI</div>
+        <h2 style="margin:0;color:#134E4A;">bankpbsinbi</h2>
+        <p style="margin:4px 0 0;color:#64748B;font-size:12px;">Simulasi Core Banking Praktikum Perbankan Syariah</p>
       </div>
       <form id="login-form">
-        <div class="form-group"><label>Username Meja Pegawai</label><input id="inp-user" class="form-control" placeholder="Contoh: cs, csspv, teller, bosm, ao, bm" required></div>
-        <div class="form-group mt-1"><label>Kata Sandi</label><input id="inp-pass" type="password" class="form-control" value="inbi1234" required></div>
-        <button type="submit" class="btn btn-primary mt-2" style="width:100%;">Masuk Sistem Core Banking</button>
+        <div style="margin-bottom:12px;"><label style="font-size:12px;font-weight:700;color:#134E4A;">Username Meja Pegawai</label><input id="inp-user" class="login-inp" placeholder="cs, csspv, teller, bosm, ao, bm" required></div>
+        <div><label style="font-size:12px;font-weight:700;color:#134E4A;">Kata Sandi</label><input id="inp-pass" type="password" class="login-inp" value="inbi1234" required></div>
+        <button type="submit" class="login-btn">Masuk Sistem Core Banking</button>
       </form>
-      <p class="text-muted text-center mt-2" style="font-size:11px;">Disclaimer: Aplikasi simulasi edukasi kampus. Bukan sistem resmi BSI dan tidak menggunakan uang sungguhan.</p>
+      <p style="color:#64748B;text-align:center;margin-top:14px;font-size:11px;">Disclaimer: Simulasi edukasi kampus. Bukan sistem resmi BSI dan tidak menggunakan uang sungguhan.</p>
     </div>
   </div>
 
   <div id="app-shell" class="app-shell hidden">
     <aside class="sidebar">
       <div class="brand-box">
-        <img src="assets/logo.png" onerror="this.src=UI.LOGO_FALLBACK" class="brand-logo">
+        <div style="width:36px;height:36px;border-radius:8px;background:#fff;color:#0F766E;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;">INBI</div>
         <div><div class="fw-bold">bankpbsinbi</div><div style="font-size:11px;color:#F5E6A8;">Core Banking Lab</div></div>
       </div>
       <div id="sidebar-menu"></div>
@@ -80,8 +85,8 @@
       try {
         const p = await window.Auth.login(document.getElementById('inp-user').value, document.getElementById('inp-pass').value);
         enterApp(p);
-        UI.toast('Selamat bertugas di meja ' + p.full_name);
-      } catch (err) { UI.toast(err.message, true); }
+        if (window.UI) UI.toast('Selamat bertugas di meja ' + p.full_name);
+      } catch (err) { alert(err.message); }
     });
     window.addEventListener('DOMContentLoaded', async () => {
       try { const p = await window.Auth.loadProfile(); if (p) enterApp(p); } catch (_) {}
