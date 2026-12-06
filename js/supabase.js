@@ -1,25 +1,17 @@
 (function () {
-  const cfg = window.APP_CONFIG;
-  if (!cfg || !window.supabase) {
-    console.error('Konfigurasi atau SDK Supabase belum dimuat.');
+  const cfg = window.APP_CONFIG || {};
+  const url = cfg.SUPABASE_URL || 'https://supabase.co';
+  const key = cfg.SUPABASE_ANON_KEY || 'sb_publishable_pPEPhI2LlTO5LJut2ZxBeg_Jq60NvFE';
+
+  if (!window.supabase || !window.supabase.createClient) {
+    alert('Library Supabase CDN gagal dimuat. Periksa koneksi internet HP.');
     return;
   }
 
-  const client = window.supabase.createClient(
-    cfg.SUPABASE_URL,
-    cfg.SUPABASE_ANON_KEY,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true
-      },
-      realtime: {
-        params: {
-          eventsPerSecond: 10
-        }
-      }
-    }
-  );
+  const client = window.supabase.createClient(url, key, {
+    auth: { persistSession: true, autoRefreshToken: true },
+    realtime: { params: { eventsPerSecond: 10 } }
+  });
 
   window.sb = client;
 
@@ -32,13 +24,8 @@
     subscribeTable(table, callback) {
       return client
         .channel('realtime-' + table)
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: table },
-          (payload) => callback(payload)
-        )
+        .on('postgres_changes', { event: '*', schema: 'public', table: table }, (p) => callback(p))
         .subscribe();
     }
   };
 })();
-      
