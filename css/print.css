@@ -1,1 +1,68 @@
+@page {
+  size: A4 portrait;
+  margin: 1.5cm;
+}
 
+.print-sheet {
+  background: #FFFFFF;
+  color: #000000;
+  padding: 16px;
+  border: 1px solid #CBD5E1;
+}
+
+.print-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 3px double #0F766E;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.print-header img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.print-table th,
+.print-table td {
+  border: 1px solid #334155;
+  padding: 6px 8px;
+}
+
+.print-sign {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    padding: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
