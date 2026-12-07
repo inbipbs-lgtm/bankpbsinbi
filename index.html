@@ -52,10 +52,15 @@
   </div>
 
   <script>
-    window.sb = window.supabase.createClient(
-      'https://lujlmjuutnodjpvrifky.supabase.co',
-      'sb_publishable_pPEPhI2LlTO5LJut2ZxBeg_Jq60NvFE'
-    );
+    if (window.supabase) {
+      window.sb = window.supabase.createClient(
+        'https://lujlmjuutnodjpvrifky.supabase.',
+        'sb_publishable_pPEPhI2LlTO5LJut2ZxBeg_Jq60NvFE'
+      );
+    } else {
+      alert('Gagal memuat library Supabase. Cek jaringan atau DNS HP.');
+    }
+ = 
     window.sbHelpers = {
       async callRpc(fnName, params = {}) {
         const { data, error } = await window.sb.rpc(fnName, params);
