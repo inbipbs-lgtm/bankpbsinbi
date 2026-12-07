@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/print.css">
-  <script src="https://jsdelivr.net"></script>
+  <script src="https://unpkg.com"@supabase/supabase-js@2></script>
   <style>
     .login-card{background:#fff;border-radius:14px;padding:24px 20px;max-width:400px;width:100%;border-top:5px solid #D4AF37;box-shadow:0 12px 30px rgba(0,0,0,.25)}
     .login-inp{width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;margin-top:4px;box-sizing:border-box}
@@ -53,7 +53,7 @@
 
   <script>
     window.sb = window.supabase.createClient(
-      'https://supabase.co',
+      'https://lujlmjuutnodjpvrifky.supabase.co',
       'sb_publishable_pPEPhI2LlTO5LJut2ZxBeg_Jq60NvFE'
     );
     window.sbHelpers = {
